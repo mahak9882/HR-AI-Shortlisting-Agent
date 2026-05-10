@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ink-900:   #0d0e14;
+    --ink-800:   #1a1b26;
+    --ink-700:   #252637;
+    --ink-200:   #c4c5d4;
+    --iris:      #4361ee;
+    --iris-400:  #6c83f5;
+    --jade:      #06d6a0;
+    --coral:     #ef233c;
+    --amber:     #f4a261;
+    --surface:   #ffffff;
+    --surface-2: #f8f9fc;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--surface-2);
+    color: var(--ink-900);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Syne', sans-serif;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #c4c5d4; border-radius: 3px; }
+}
+
+@layer components {
+  /* Score pill color classes */
+  .score-high   { @apply bg-jade/15 text-jade font-semibold; }
+  .score-mid    { @apply bg-amber/15 text-amber-600 font-semibold; }
+  .score-low    { @apply bg-coral/15 text-coral font-semibold; }
+
+  .badge-hire   { @apply bg-jade/15 text-jade border border-jade/30; }
+  .badge-nohire { @apply bg-coral/15 text-coral border border-coral/30; }
+  .badge-review { @apply bg-amber/15 text-amber-600 border border-amber/30; }
+
+  /* Shimmer skeleton */
+  .skeleton {
+    background: linear-gradient(90deg, #e8e9ef 25%, #f5f5f7 50%, #e8e9ef 75%);
+    background-size: 800px 100%;
+    animation: shimmer 1.6s infinite;
+    border-radius: 6px;
+  }
+
+  /* Card base */
+  .card {
+    @apply bg-white rounded-2xl shadow-card border border-ink-100 p-6;
+  }
+
+  .btn-primary {
+    @apply bg-iris text-white font-display font-semibold px-5 py-2.5 rounded-xl
+           hover:bg-iris-600 active:scale-95 transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply text-ink-900 font-medium px-4 py-2 rounded-xl
+           hover:bg-ink-50 active:scale-95 transition-all duration-150;
+  }
+}
